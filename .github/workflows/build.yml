@@ -1,1 +1,16 @@
 
+name: Build NetSpeedBar
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: dotnet build NetSpeedBar.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetSpeedBar
+          path: out/NetSpeedBar.exe
